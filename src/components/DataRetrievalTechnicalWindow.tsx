@@ -30,6 +30,7 @@ export function DataRetrievalTechnicalWindow({ isOpen, onClose }: DataRetrievalT
     'pipeline' | 'sources' | 'twenty_integrations' | 'protocols' | 'crypto_90a' | 'swift_telemetry' | 'code_methods'
   >('pipeline');
   const [copiedSnippet, setCopiedSnippet] = useState<string | null>(null);
+  const [downloadSuccessNotice, setDownloadSuccessNotice] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
@@ -38,8 +39,6 @@ export function DataRetrievalTechnicalWindow({ isOpen, onClose }: DataRetrievalT
     setCopiedSnippet(id);
     setTimeout(() => setCopiedSnippet(null), 2500);
   };
-
-  const [downloadSuccessNotice, setDownloadSuccessNotice] = useState<string | null>(null);
 
   // Function to export or open the complete specification cleanly
   const openOrExportSpecification = () => {
@@ -60,6 +59,8 @@ export function DataRetrievalTechnicalWindow({ isOpen, onClose }: DataRetrievalT
       setTimeout(() => setDownloadSuccessNotice(null), 3000);
     }
   };
+
+  const openInSeparateWindow = openOrExportSpecification;
 
   const htmlContent = `<!DOCTYPE html>
 <html lang="en">
@@ -436,9 +437,6 @@ SWIFT MT103 Single Customer Credit Transfer Tag Matrix:
   </div>
 </body>
 </html>`;
-
-    // Document compiled safely
-  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">

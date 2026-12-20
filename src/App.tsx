@@ -435,6 +435,17 @@ MIDDLEWARE_AUDIT_LOG_ENABLED="true"`;
 
             <button
               type="button"
+              onClick={() => setActiveTab('enterprise_mcp')}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 text-xs font-semibold shadow-sm transition"
+              title="24/7 Autonomous Overseer is Active. Click to view live surveillance stream."
+            >
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+              <span>24/7 Overseer Active</span>
+              <span className="text-[10px] text-emerald-400 font-mono hidden xl:inline">| 7/7 Dockets Sealed</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setShowTechnicalSpecWindow(true)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-indigo-950/60 hover:bg-indigo-900/80 border border-indigo-700/60 text-indigo-300 text-xs font-semibold shadow-sm transition"
               title="Open Technical Data Retrieval & Architecture Specification"
@@ -510,10 +521,10 @@ MIDDLEWARE_AUDIT_LOG_ENABLED="true"`;
                 : 'border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-700'
             }`}
           >
-            <Cpu className="w-3.5 h-3.5 text-indigo-400 animate-pulse" />
-            Enterprise GenAI &amp; MCP
-            <span className="px-1.5 py-0.2 rounded-full bg-indigo-500/20 text-indigo-300 text-[10px] font-mono font-semibold">
-              Universal Rewriter
+            <Cpu className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
+            AI Lab &amp; 24/7 Overseer
+            <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-semibold">
+              24/7 Active
             </span>
           </button>
 

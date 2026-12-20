@@ -25,10 +25,13 @@ import {
   Brain,
   Sliders,
   Settings2,
+  Activity,
+  Radio,
 } from 'lucide-react';
 import type { TargetAppFormat } from '../server/agentOrchestratorService';
 import { AiCodeWorkbench } from './AiCodeWorkbench';
 import { McpToolsTester } from './McpToolsTester';
+import { Overseer247SentinelView } from './Overseer247SentinelView';
 
 interface TelemetryLog {
   id: string;
@@ -123,7 +126,7 @@ async def execute_agent_workflow(payload: QueryPayload):
 ];
 
 export const EnterpriseGenAiMcpConsole: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'autonomous' | 'codes' | 'mcp_tester' | 'stream'>('autonomous');
+  const [activeTab, setActiveTab] = useState<'overseer' | 'autonomous' | 'codes' | 'mcp_tester' | 'stream'>('overseer');
 
   // Autonomous Agent State
   const [agentPrompt, setAgentPrompt] = useState<string>(AUTONOMOUS_PRESETS[0].prompt);
@@ -394,6 +397,20 @@ export const EnterpriseGenAiMcpConsole: React.FC = () => {
             <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
               <button
                 type="button"
+                onClick={() => setActiveTab('overseer')}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition ${
+                  activeTab === 'overseer'
+                    ? 'bg-emerald-600 text-white shadow-sm'
+                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                }`}
+              >
+                <Activity className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
+                <span>24/7 Overseer</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setActiveTab('autonomous')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition ${
                   activeTab === 'autonomous'
@@ -468,6 +485,9 @@ export const EnterpriseGenAiMcpConsole: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* TAB 0: 24/7 Autonomous Overseer & Sentinel */}
+      {activeTab === 'overseer' && <Overseer247SentinelView />}
 
       {/* TAB 1: Autonomous GenAI Agent */}
       {activeTab === 'autonomous' && (
